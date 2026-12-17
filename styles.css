@@ -67,6 +67,9 @@ nav.main a:hover,nav.main a.active{background:var(--sky-soft);color:var(--navy)}
 .drop::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
 .has-drop:hover .drop,.has-drop:focus-within .drop{display:flex}
 .drop a{padding:10px 12px;border-radius:8px}
+/* Caret button that expands the group inside the mobile panel — hidden
+   on desktop, where hover/focus opens the dropdown instead. */
+.drop-btn{display:none}
 .menu-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (max-width:1500px){.nav-cta .phone{display:none}}
 
@@ -247,11 +250,17 @@ footer .social-bar a{padding:9px 14px;font-size:.9rem}
   nav.main.open{display:flex}
   nav.main a{font-size:1rem;padding:11px 10px}
   .menu-btn{display:block}
-  /* In the mobile panel the Services sub-pages list inline, indented
-     under Services — always visible, no nested tap needed. */
+  /* In the mobile panel the Services group starts collapsed (user call,
+     2026-12-17: the always-open list made the panel 18 rows tall). The
+     caret button expands it inline, indented under Services; the Services
+     link itself still goes to /services/. */
   .has-drop{display:flex;flex-direction:column;align-items:stretch}
   .has-drop>a::after{content:""}
-  .drop{position:static;display:flex;min-width:0;border:0;box-shadow:none;border-radius:0;padding:0 0 4px 20px}
+  .has-drop>a{padding-right:60px}
+  .drop-btn{display:flex;align-items:center;justify-content:center;position:absolute;top:0;right:0;width:54px;height:48px;background:transparent;border:0;color:var(--navy-deep);font-size:1rem;cursor:pointer;transition:transform .2s}
+  .has-drop.expanded .drop-btn{transform:rotate(180deg)}
+  .drop{position:static;display:none;min-width:0;border:0;box-shadow:none;border-radius:0;padding:0 0 4px 20px}
+  .has-drop.expanded .drop{display:flex}
   .drop::before{display:none}
   .drop a{font-size:.95rem;padding:9px 10px}
 }

@@ -34,6 +34,18 @@
     });
   }
 
+  /* Services group expand/collapse inside the mobile panel — the caret
+     button next to Services toggles the sub-list; the Services link
+     itself still navigates to /services/. */
+  var dropBtn = document.querySelector(".drop-btn");
+  if (dropBtn) {
+    dropBtn.addEventListener("click", function () {
+      var wrap = dropBtn.closest(".has-drop");
+      var expanded = wrap.classList.toggle("expanded");
+      dropBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    });
+  }
+
   /* Scroll reveal */
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
