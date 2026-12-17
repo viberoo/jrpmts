@@ -220,7 +220,16 @@ footer .social-bar a{padding:9px 14px;font-size:.9rem}
 
 /* ---------- responsive ---------- */
 @media (max-width:1280px){
-  /* Ten nav links + brand + CTA cannot fit one row below ~1280px, so the
+  /* Laptop band: keep the full desktop menu on one row by tightening the
+     spacing instead of switching to the hamburger — a 1280px-wide laptop
+     viewport is common and was landing in the mobile menu (2026-12-17). */
+  .navwrap{gap:8px;padding:12px 14px}
+  .brand img{height:42px}
+  nav.main a{font-size:.8rem;padding:8px 6px}
+  .nav-cta .btn{padding:10px 16px}
+}
+@media (max-width:1024px){
+  /* Ten nav links + brand + CTA cannot fit one row below ~1024px, so the
      hamburger takes over here instead of letting links wrap to a 2nd row. */
   nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;flex-wrap:nowrap;padding:14px 22px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
   nav.main.open{display:flex}
