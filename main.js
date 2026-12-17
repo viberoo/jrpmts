@@ -27,7 +27,7 @@
       }
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 1280 && nav.classList.contains("open")) {
+      if (window.innerWidth > 1024 && nav.classList.contains("open")) {
         nav.classList.remove("open");
         btn.setAttribute("aria-expanded", "false");
       }
